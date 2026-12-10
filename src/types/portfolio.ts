@@ -103,14 +103,6 @@ export interface Project {
   image?: ProjectImage
 }
 
-export interface OpenSourceProject {
-  name: string
-  description: string
-  language: string
-  url: string
-  homepage?: string
-}
-
 export interface Education {
   degree: string
   institution: string
@@ -203,9 +195,7 @@ export interface Portfolio {
   experience: Experience[]
   /** Published Google Play apps; the first is featured. Each card opens a details dialog. */
   apps: PublishedApp[]
-  projects: Project[]
   aiDevelopment: AiDevelopment
-  openSource: OpenSourceProject[]
   education: Education[]
   certifications: Certification[]
 }

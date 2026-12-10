@@ -6,14 +6,13 @@ import { sections } from '../data/sections'
 const ISO_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
 
 function allProjects() {
-  return [...portfolio.projects, ...portfolio.aiDevelopment.projects]
+  return [...portfolio.aiDevelopment.projects]
 }
 
 function allUrls(): string[] {
   return [
     ...portfolio.socials.map((social) => social.url),
     ...allProjects().flatMap((project) => project.links.map((link) => link.url)),
-    ...portfolio.openSource.flatMap((repo) => [repo.url, repo.homepage ?? repo.url]),
     ...portfolio.apps.map((app) => app.storeUrl),
   ]
 }
@@ -25,8 +24,8 @@ describe('portfolio data', () => {
     expect(portfolio.profile.email).toBe('slavi94slavi94@gmail.com')
   })
 
-  it('uses unique project ids', () => {
-    const ids = allProjects().map((project) => project.id)
+  it('uses unique project and app ids', () => {
+    const ids = [...allProjects(), ...portfolio.apps].map((item) => item.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
 
@@ -97,7 +96,7 @@ describe('portfolio data', () => {
     expect(ids.includes('experience')).toBe(portfolio.experience.length > 0)
     expect(ids.includes('apps')).toBe(portfolio.apps.length > 0)
     expect(ids.includes('ai')).toBe(portfolio.aiDevelopment.projects.length > 0)
-    expect(ids).toContain('projects')
+    expect(ids).not.toContain('projects')
     expect(ids).toContain('contact')
   })
 })

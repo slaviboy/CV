@@ -58,9 +58,9 @@ router would add weight without adding value.
 │   └── contact-api.yml      # Type-check and test the contact API
 ├── public/                  # Copied as-is: favicon, OG image, robots.txt, sitemap, 404, CV PDF
 ├── src/
-│   ├── assets/images/       # Optimised WebP screenshots (projects/, ai/, apps/) and portrait
+│   ├── assets/images/       # Optimised WebP screenshots (ai/, apps/) and portrait
 │   ├── components/          # Navbar, Hero, HeroMesh, About, Skills, Experience,
-│   │   │                    # PublishedApps, AppCard, AppTile, AppDetailsDialog, Projects,
+│   │   │                    # PublishedApps, AppCard, AppTile, AppDetailsDialog,
 │   │   │                    # AiDevelopment, ProjectCard, Education, Contact, Footer,
 │   │   │                    # SectionHeading, ThemeToggle
 │   │   └── icons/           # BrandIcon (GitHub/LinkedIn/Google Play), LogoMark
@@ -164,9 +164,6 @@ at the wrong path, e.g. VS Code Live Server's `http://127.0.0.1:5501/dist/index.
 All content is in **`src/data/portfolio.ts`** (the Google Play apps are in `src/data/apps.ts`,
 which it imports) — components only render it.
 
-- **Projects:** add an entry to `projects`. Screenshots go in `src/assets/images/projects/`
-  and are imported at the top of the file. `image.src` is the default screenshot; the optional
-  `image.darkSrc` is shown in the dark theme.
 - **Published apps (Google Play):** edit `src/data/apps.ts`; apps show in the order listed.
   The first app is shown as the large featured card; the others are tiles (feature graphic, icon,
   tagline, summary). Every card opens a dialog with the store screenshots, one tab per device
@@ -180,9 +177,8 @@ which it imports) — components only render it.
   dialog is opened. The section and its **Apps** nav link hide when `apps` is empty.
 - **AI development (“Building with AI, every day”):** edit `aiDevelopment.intro`, the
   `practices` cards (icons: `daily`, `ai-first`, `harness`, `skills`), the `toolkit` chips and
-  `aiDevelopment.projects` (same shape as `projects`; images in `src/assets/images/ai/`, 32:21).
-  Project cards get a “Built with Claude” badge; the section and its **AI** nav link hide when the
-  project list is empty.
+  `aiDevelopment.projects` (images in `src/assets/images/ai/`, 1120×735). Project cards get a
+  “Built with Claude” badge; the section and its **AI** nav link hide when the list is empty.
 - **Experience:** the original CV contains no employment history, so `experience` is empty and the
   section is hidden. Add entries and the section **and** its navigation link appear automatically.
 - **Certifications:** same pattern — entries render under Education when present.
@@ -410,12 +406,10 @@ curl -i -X POST https://<project>.vercel.app/api/contact \
 All information comes from the existing CV and the profiles it links to — nothing is invented:
 
 - **Original site** (https://slaviboy.github.io/CV/, including `assets/json/en.json`): name, title,
-  intro, stats, skills, projects, screenshots, contact details, social links. The stats (8+ years,
-  30+ projects) were updated at the owner's request.
+  intro, skills, contact details, social links. The stats (8+ years, 30+ projects) were updated at
+  the owner's request.
 - **CV PDF** linked from the site: education, programming languages, Android skills, spoken
   languages, location.
-- **GitHub repositories / Google Play listings** linked from the CV: project descriptions and
-  technologies, plus the open-source library list (taken from the GitHub profile).
 - **Added at the owner's request:** the Realm skill and the “Building with Claude” AI section with
   Prismfall, Aurora, Pool 3D, Grandmaster 3D, XDesign, Galaxy Collision, Fluid Simulation and
   DrumPadMachine. Descriptions come from each repository's README, technologies from the README
@@ -444,7 +438,7 @@ Deliberate omissions and adjustments:
 - Home address, phone number and date of birth from the PDF are not displayed on the page.
   (They remain inside the downloadable PDF — replace `public/cv/` with a redacted version if
   preferred.)
-- Several apps from the original CV are no longer on Google Play (their listings return 404), so
-  their store links were removed; the Weather app's Google Play listing was added.
+- The original CV's “Recent Works” projects and the open-source library list were removed at the
+  owner's request (they remain in the git history).
 - The footer shows © 2027, as the owner asked, and the current year once that is later.
 - There is no Experience section because the CV lists no employers.
