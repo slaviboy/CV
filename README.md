@@ -58,18 +58,20 @@ router would add weight without adding value.
 │   └── contact-api.yml      # Type-check and test the contact API
 ├── public/                  # Copied as-is: favicon, OG image, robots.txt, sitemap, 404, CV PDF
 ├── src/
-│   ├── assets/images/       # Optimised WebP screenshots (projects/, ai/) and portrait
-│   ├── components/          # Navbar, Hero, HeroMesh, About, Skills, Experience, Projects,
+│   ├── assets/images/       # Optimised WebP screenshots (projects/, ai/, apps/) and portrait
+│   ├── components/          # Navbar, Hero, HeroMesh, About, Skills, Experience,
+│   │   │                    # PublishedApps, AppCard, AppTile, AppDetailsDialog, Projects,
 │   │   │                    # AiDevelopment, ProjectCard, Education, Contact, Footer,
 │   │   │                    # SectionHeading, ThemeToggle
 │   │   └── icons/           # BrandIcon (GitHub/LinkedIn/Google Play), LogoMark
 │   ├── composables/         # useTheme, useContactForm, useActiveSection, useReducedMotion
 │   ├── data/
 │   │   ├── portfolio.ts     # ← all site content lives here
+│   │   ├── apps.ts          # Google Play apps (from each store listing), used by portfolio.ts
 │   │   └── sections.ts      # Section order + navigation (hides empty sections)
 │   ├── directives/reveal.ts # v-reveal scroll animation
 │   ├── types/               # Portfolio + contact types
-│   ├── utils/date.ts
+│   ├── utils/               # date.ts, apps.ts (screenshot count labels)
 │   ├── views/HomeView.vue
 │   ├── App.vue
 │   ├── main.ts
@@ -159,11 +161,23 @@ at the wrong path, e.g. VS Code Live Server's `http://127.0.0.1:5501/dist/index.
 
 ## Editing content
 
-All content is in **`src/data/portfolio.ts`** — components only render it.
+All content is in **`src/data/portfolio.ts`** (the Google Play apps are in `src/data/apps.ts`,
+which it imports) — components only render it.
 
 - **Projects:** add an entry to `projects`. Screenshots go in `src/assets/images/projects/`
   and are imported at the top of the file. `image.src` is the default screenshot; the optional
   `image.darkSrc` is shown in the dark theme.
+- **Published apps (Google Play):** edit `src/data/apps.ts`; apps show in the order listed.
+  The first app is shown as the large featured card; the others are tiles (feature graphic, icon,
+  tagline, summary). Every card opens a dialog with the store screenshots, one tab per device
+  (no tabs when an app has only one), and the full store description as `description` sections:
+  an optional title plus `text` paragraphs (optionally with a bold `label`) and `list` blocks.
+  `facts` render as chips and in the dialog's side panel. Images go in
+  `src/assets/images/apps/<app-id>/`: `icon.webp` (256×256), `cover.webp` (the feature graphic,
+  768×375), and `phone-01.webp`, … / `tablet-01.webp`, … (landscape 1440 wide, portrait
+  1200 tall). The `screenshots()` helper picks them up in order from a list of captions used as alt
+  text, and `image()` fails the build if a file is missing. Screenshots are only downloaded once a
+  dialog is opened. The section and its **Apps** nav link hide when `apps` is empty.
 - **AI development (“Building with AI, every day”):** edit `aiDevelopment.intro`, the
   `practices` cards (icons: `daily`, `ai-first`, `harness`, `skills`), the `toolkit` chips and
   `aiDevelopment.projects` (same shape as `projects`; images in `src/assets/images/ai/`, 32:21).
@@ -379,10 +393,13 @@ curl -i -X POST https://<project>.vercel.app/api/contact \
 - **Theme:** follows the OS setting until the visitor picks one; the choice is stored in
   `localStorage`. An inline script applies it before first paint (no flash), and switching uses a
   subtle View Transition cross-fade where supported.
-- **Performance:** ~52 kB of gzipped JavaScript, self-hosted fonts with `font-display: swap` and
+- **Performance:** ~90 kB of gzipped JavaScript, self-hosted fonts with `font-display: swap` and
   unicode-range subsets, WebP screenshots (~170 kB total vs ~1.3 MB of original PNGs) that are
-  lazy-loaded with explicit dimensions (no layout shift), and a hero canvas capped at 30 fps that
-  pauses when off-screen or in a background tab.
+  lazy-loaded with explicit dimensions (no layout shift), lazy-loaded app icons and feature
+  graphics (~470 kB for all 19 apps), Google Play screenshots (~8.2 MB in all, up to ~0.9 MB per
+  app) that are only requested when that app's dialog is opened (except the two the featured card
+  previews, which are lazy-loaded), and a hero canvas capped at 30 fps that pauses when off-screen
+  or in a background tab.
 - **SEO:** title, description, canonical URL, Open Graph and Twitter/X cards with a 1200×630 image,
   JSON-LD `Person` data, `robots.txt` and `sitemap.xml`.
 - **Tests:** frontend (contact form behaviour, data integrity, theme, dates) and API (handler,
@@ -405,6 +422,18 @@ All information comes from the existing CV and the profiles it links to — noth
   The AI section's intro, “AI every day / AI-first / agent harness / skills” cards and toolkit
   were drafted from the owner's own keywords (“AI every day, AI harness, AI first, AI skills”) and
   are awaiting the owner's confirmation.
+- **Published apps (added at the owner's request):** 19 apps: the 11 the Google Play developer
+  page shows (https://play.google.com/store/apps/dev?id=6258983568190164698; it lists at most 11),
+  in its order, then the 8 more the owner listed, with X-Ray Camera and Calculator moved to the
+  end at the owner's request. Name, tagline, category, icon, feature graphic, phone and tablet
+  screenshots and the description come from each app's listing. Descriptions keep the store text
+  word for word, split into sections at the listing's own headings (all-caps headings are shown in
+  sentence case; Torrent Downloader's hard-wrapped lines are rejoined); only three lines are left
+  out: Calculator's lead-in “Key Features:” and the contact email lines of Melody Band and
+  Convert All. Screenshot alt text is the caption printed on each screenshot (Learn Coding's
+  have none, so they describe what is shown). Price is shown only as free / paid / in-app
+  purchases (“one-time purchase” is how the Melody Band and Sound Patterns descriptions put it),
+  because the amount varies by country. Download counts are not shown.
 
 Deliberate omissions and adjustments:
 

@@ -95,6 +95,7 @@ describe('portfolio data', () => {
   it('only lists sections that have content', () => {
     const ids = sections.map((section) => section.id)
     expect(ids.includes('experience')).toBe(portfolio.experience.length > 0)
+    expect(ids.includes('apps')).toBe(portfolio.apps.length > 0)
     expect(ids.includes('ai')).toBe(portfolio.aiDevelopment.projects.length > 0)
     expect(ids).toContain('projects')
     expect(ids).toContain('contact')
