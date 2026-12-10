@@ -7,7 +7,8 @@ import { portfolio } from '@/data/portfolio'
 import { sections } from '@/data/sections'
 
 const { profile, socials } = portfolio
-const year = new Date().getFullYear()
+// The owner asked for © 2027; later years follow the calendar.
+const year = Math.max(2027, new Date().getFullYear())
 </script>
 
 <template>

@@ -410,4 +410,5 @@ Deliberate omissions and adjustments:
   preferred.)
 - Several apps from the original CV are no longer on Google Play (their listings return 404), so
   their store links were removed; the Weather app's Google Play listing was added.
+- The footer shows © 2027, as the owner asked, and the current year once that is later.
 - There is no Experience section because the CV lists no employers.
