@@ -164,10 +164,11 @@ All content is in **`src/data/portfolio.ts`** — components only render it.
 - **Projects:** add an entry to `projects`. Screenshots go in `src/assets/images/projects/`
   and are imported at the top of the file. `image.src` is the default screenshot; the optional
   `image.darkSrc` is shown in the dark theme.
-- **AI development (“Building with Claude”):** edit `aiDevelopment.intro` and
+- **AI development (“Building with AI, every day”):** edit `aiDevelopment.intro`, the
+  `practices` cards (icons: `daily`, `ai-first`, `harness`, `skills`), the `toolkit` chips and
   `aiDevelopment.projects` (same shape as `projects`; images in `src/assets/images/ai/`, 32:21).
-  Cards get a “Built with Claude” badge; the section and its **AI** nav link hide when the list is
-  empty.
+  Project cards get a “Built with Claude” badge; the section and its **AI** nav link hide when the
+  project list is empty.
 - **Experience:** the original CV contains no employment history, so `experience` is empty and the
   section is hidden. Add entries and the section **and** its navigation link appear automatically.
 - **Certifications:** same pattern — entries render under Education when present.
@@ -401,6 +402,9 @@ All information comes from the existing CV and the profiles it links to — noth
 - **Added at the owner's request:** the Realm skill and the “Building with Claude” AI section with
   XDesign, Galaxy Collision, Fluid Simulation and DrumPadMachine — descriptions, technologies and
   screenshots come from each repository's README (the XDesign image is a capture of its live demo).
+  The AI section's intro, “AI every day / AI-first / agent harness / skills” cards and toolkit
+  were drafted from the owner's own keywords (“AI every day, AI harness, AI first, AI skills”) and
+  are awaiting the owner's confirmation.
 
 Deliberate omissions and adjustments:
 

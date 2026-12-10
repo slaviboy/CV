@@ -289,11 +289,45 @@ export const portfolio: Portfolio = {
     },
   ],
 
-  // Projects built with AI-assisted development using Claude (added at the owner's request).
-  // Descriptions and technologies come from each repository's README.
+  // AI-first development (added at the owner's request: "I use AI every day, AI harness, AI first,
+  // AI skills"). Project descriptions and technologies come from each repository's README.
   aiDevelopment: {
     intro:
-      'Claude has become part of my development workflow. These recent projects were built with AI-assisted development using Claude — spanning native Android, GPU physics simulations and a full vector design editor for the web.',
+      'I work AI-first. Claude is part of every working day, helping me plan, write, test and review code, while I keep the engineering judgement: every change is reviewed, tested and owned by me before it ships.',
+    practices: [
+      {
+        icon: 'daily',
+        title: 'AI every day',
+        description:
+          'Claude is open in every session: exploring unfamiliar code, drafting features, writing tests and docs, and reviewing my own changes before they ship.',
+      },
+      {
+        icon: 'ai-first',
+        title: 'AI-first workflow',
+        description:
+          'New work starts as a clear brief for the agent, with the goal, constraints and acceptance criteria. That leaves my time for architecture, product decisions and review.',
+      },
+      {
+        icon: 'harness',
+        title: 'Agent harness',
+        description:
+          'Claude Code is my agent harness in the terminal and IDE. Agents read the codebase, edit files, run builds and tests, and iterate until the checks pass.',
+      },
+      {
+        icon: 'skills',
+        title: 'Skills & context',
+        description:
+          'Reusable skills, project instructions and memory teach the agent my conventions, so results stay consistent from one session to the next.',
+      },
+    ],
+    toolkit: [
+      'Claude Code',
+      'Agent skills',
+      'Subagents',
+      'MCP servers',
+      'Context engineering',
+      'AI code review',
+    ],
     projects: [
       {
         id: 'xdesign',

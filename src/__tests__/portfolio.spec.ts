@@ -44,6 +44,13 @@ describe('portfolio data', () => {
     }
   })
 
+  it('describes how AI is used day to day', () => {
+    const { practices, toolkit } = portfolio.aiDevelopment
+    expect(practices.length).toBeGreaterThan(0)
+    expect(new Set(practices.map((practice) => practice.title)).size).toBe(practices.length)
+    expect(new Set(toolkit).size).toBe(toolkit.length)
+  })
+
   it('uses ISO year-month dates', () => {
     for (const item of portfolio.education) {
       expect(item.start).toMatch(ISO_MONTH)

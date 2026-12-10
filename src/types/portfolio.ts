@@ -130,9 +130,21 @@ export interface Certification {
   credentialUrl?: string
 }
 
+export type AiPracticeIcon = 'daily' | 'ai-first' | 'harness' | 'skills'
+
+export interface AiPractice {
+  title: string
+  description: string
+  icon: AiPracticeIcon
+}
+
 export interface AiDevelopment {
   /** Short introduction shown under the section heading. */
   intro: string
+  /** How AI fits into the way I work, shown as cards above the projects. */
+  practices: AiPractice[]
+  /** AI tools and techniques, shown as chips. */
+  toolkit: string[]
   projects: Project[]
 }
 
