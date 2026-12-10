@@ -5,7 +5,8 @@
  *   [site]   https://slaviboy.github.io/CV/ (HTML + assets/json/en.json)
  *   [pdf]    https://slaviboy.github.io/CV/assets/pdf/CV_EN.pdf
  *   [github] https://github.com/slaviboy (public repositories / READMEs linked from the CV)
- *   [play]   Google Play listings linked from the CV
+ *   [play]   Google Play listings linked from the CV, and the developer page
+ *            https://play.google.com/store/apps/dev?id=6258983568190164698
  *
  * Several apps linked from the original CV are no longer available on Google Play (their store
  * pages return 404), so no store link is shown for them.
@@ -30,6 +31,8 @@ import xDesignImage from '@/assets/images/ai/xdesign.webp'
 import galaxyCollisionImage from '@/assets/images/ai/galaxy-collision.webp'
 import fluidSimulationImage from '@/assets/images/ai/fluid-simulation.webp'
 import drumPadMachineImage from '@/assets/images/ai/drum-pad-machine.webp'
+
+import { apps } from './apps'
 
 const SCREENSHOT = { width: 640, height: 420 } as const
 const AI_SCREENSHOT = { width: 1120, height: 735 } as const
@@ -159,6 +162,10 @@ export const portfolio: Portfolio = {
   // The original CV does not list employment history. Add positions here and the
   // Experience section and navigation entry will appear automatically.
   experience: [],
+
+  // [play] Apps published on Google Play, added at the owner's request. Generated from each
+  // listing; see src/data/apps.ts.
+  apps,
 
   // [site] "Recent Works" — same projects, order and screenshots as the original CV.
   projects: [

@@ -14,6 +14,7 @@ function allUrls(): string[] {
     ...portfolio.socials.map((social) => social.url),
     ...allProjects().flatMap((project) => project.links.map((link) => link.url)),
     ...portfolio.openSource.flatMap((repo) => [repo.url, repo.homepage ?? repo.url]),
+    ...portfolio.apps.map((app) => app.storeUrl),
   ]
 }
 
@@ -41,6 +42,34 @@ describe('portfolio data', () => {
       expect(project.image.alt.length).toBeGreaterThan(10)
       expect(project.image.width).toBeGreaterThan(0)
       expect(project.image.height).toBeGreaterThan(0)
+    }
+  })
+
+  it('gives every app an icon, a description and described screenshots', () => {
+    expect(portfolio.apps.length).toBeGreaterThan(0)
+    for (const app of portfolio.apps) {
+      expect(app.icon).toBeTruthy()
+      expect(app.category).toBeTruthy()
+      expect(app.tagline.length).toBeGreaterThan(10)
+      expect(app.summary.length).toBeGreaterThan(20)
+      expect(new URL(app.storeUrl).hostname).toBe('play.google.com')
+
+      expect(app.description.every((section) => section.blocks.length > 0)).toBe(true)
+      const texts = app.description.flatMap((section) =>
+        section.blocks.flatMap((block) => (block.kind === 'list' ? block.items : [block.text])),
+      )
+      expect(texts.length).toBeGreaterThan(0)
+      expect(texts.every((text) => text.trim().length > 0)).toBe(true)
+
+      const screenshots = [...app.screenshots.phone, ...app.screenshots.tablet]
+      expect(screenshots.length).toBeGreaterThan(0)
+      for (const shot of screenshots) {
+        expect(shot.src).toBeTruthy()
+        expect(shot.alt.length).toBeGreaterThan(10)
+        expect(shot.width).toBeGreaterThan(0)
+        expect(shot.height).toBeGreaterThan(0)
+      }
+      expect(new Set(screenshots.map((shot) => shot.src)).size).toBe(screenshots.length)
     }
   })
 

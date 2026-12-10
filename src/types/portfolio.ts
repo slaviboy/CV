@@ -130,6 +130,53 @@ export interface Certification {
   credentialUrl?: string
 }
 
+export type AppDevice = 'phone' | 'tablet'
+
+export interface AppScreenshot {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+/** A block of an app's store description: a paragraph (optionally with a short label) or a list. */
+export type AppDescriptionBlock =
+  { kind: 'text'; text: string; label?: string } | { kind: 'list'; items: string[] }
+
+/** A part of an app's store description, split at the listing's own headings. */
+export interface AppDescriptionSection {
+  title?: string
+  blocks: AppDescriptionBlock[]
+}
+
+export interface AppFact {
+  label: string
+  /** Self-describing value, also shown on its own as a chip on the card, e.g. "Free". */
+  value: string
+}
+
+/** An app published on Google Play, shown in the Apps section with a details dialog. */
+export interface PublishedApp {
+  id: string
+  name: string
+  /** The store's short description. */
+  tagline: string
+  /** The store category, e.g. "Music & Audio". */
+  category: string
+  /** Square launcher icon. */
+  icon: string
+  /** The store's feature graphic (1024×500), used as the cover of the app's card. */
+  cover?: string
+  /** Opening paragraph of the store description, shown on the card and in the dialog. */
+  summary: string
+  /** The rest of the store description. */
+  description: AppDescriptionSection[]
+  facts: AppFact[]
+  storeUrl: string
+  /** Store screenshots per device. A device with no screenshots gets no tab. */
+  screenshots: Record<AppDevice, AppScreenshot[]>
+}
+
 export type AiPracticeIcon = 'daily' | 'ai-first' | 'harness' | 'skills'
 
 export interface AiPractice {
@@ -154,6 +201,8 @@ export interface Portfolio {
   stats: Stat[]
   skillGroups: SkillGroup[]
   experience: Experience[]
+  /** Published Google Play apps; the first is featured. Each card opens a details dialog. */
+  apps: PublishedApp[]
   projects: Project[]
   aiDevelopment: AiDevelopment
   openSource: OpenSourceProject[]
