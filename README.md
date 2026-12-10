@@ -417,8 +417,11 @@ All information comes from the existing CV and the profiles it links to — noth
 - **GitHub repositories / Google Play listings** linked from the CV: project descriptions and
   technologies, plus the open-source library list (taken from the GitHub profile).
 - **Added at the owner's request:** the Realm skill and the “Building with Claude” AI section with
-  XDesign, Galaxy Collision, Fluid Simulation and DrumPadMachine — descriptions, technologies and
-  screenshots come from each repository's README (the XDesign image is a capture of its live demo).
+  Prismfall, Aurora, Pool 3D, Grandmaster 3D, XDesign, Galaxy Collision, Fluid Simulation and
+  DrumPadMachine. Descriptions come from each repository's README, technologies from the README
+  and `package.json`, and screenshots from the README; the XDesign, Prismfall and Aurora images
+  are captures of their live demos, since their READMEs have none (Prismfall in its Moving Sands
+  world, as the owner asked).
   The AI section's intro, “AI every day / AI-first / agent harness / skills” cards and toolkit
   were drafted from the owner's own keywords (“AI every day, AI harness, AI first, AI skills”) and
   are awaiting the owner's confirmation.

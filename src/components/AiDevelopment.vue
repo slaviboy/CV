@@ -70,8 +70,8 @@ const icons: Record<AiPracticeIcon, Component> = {
         <div v-reveal class="mb-8">
           <h3 class="text-2xl font-semibold tracking-tight text-fg">Built with Claude</h3>
           <p class="mt-2 text-muted">
-            Recent projects built AI-first, spanning native Android, GPU physics simulations and a
-            full vector design editor for the web.
+            Recent projects built AI-first, from 3D browser games and real-time music visuals to
+            native Android, GPU physics simulations and a vector design editor for the web.
           </p>
         </div>
 

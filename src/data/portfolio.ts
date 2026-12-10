@@ -31,6 +31,10 @@ import xDesignImage from '@/assets/images/ai/xdesign.webp'
 import galaxyCollisionImage from '@/assets/images/ai/galaxy-collision.webp'
 import fluidSimulationImage from '@/assets/images/ai/fluid-simulation.webp'
 import drumPadMachineImage from '@/assets/images/ai/drum-pad-machine.webp'
+import prismfallImage from '@/assets/images/ai/prismfall.webp'
+import auroraImage from '@/assets/images/ai/aurora.webp'
+import poolImage from '@/assets/images/ai/pool.webp'
+import grandmasterImage from '@/assets/images/ai/grandmaster-3d.webp'
 
 import { apps } from './apps'
 
@@ -297,7 +301,9 @@ export const portfolio: Portfolio = {
   ],
 
   // AI-first development (added at the owner's request: "I use AI every day, AI harness, AI first,
-  // AI skills"). Project descriptions and technologies come from each repository's README.
+  // AI skills"). Project descriptions come from each repository's README, technologies from the
+  // README and package.json. Prismfall and Aurora have no README screenshots, so their images are
+  // captures of the live demos (Prismfall in its Moving Sands world, at the owner's request).
   aiDevelopment: {
     intro:
       'I work AI-first. Claude is part of every working day, helping me plan, write, test and review code, while I keep the engineering judgement: every change is reviewed, tested and owned by me before it ships.',
@@ -336,6 +342,74 @@ export const portfolio: Portfolio = {
       'AI code review',
     ],
     projects: [
+      {
+        id: 'prismfall',
+        name: 'Prismfall',
+        category: 'web',
+        description:
+          'Original 3D, music-reactive falling-block puzzle game for the browser: 13 worlds, each with its own 3D environment, particles and music synthesised live, six modes from the Voyage campaign to Zen, and optional immersive VR through WebXR.',
+        technologies: ['TypeScript', 'React', 'Three.js (WebGPU)', 'Web Audio', 'WebXR'],
+        links: [
+          { kind: 'demo', label: 'Live demo', url: 'https://slaviboy.github.io/Tetris-Effect/' },
+          { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/Tetris-Effect' },
+        ],
+        image: {
+          src: prismfallImage,
+          alt: 'Prismfall in the Moving Sands world: 3D blocks stacking in the playfield, with the score and next queue beside it, moonlit dunes, camels made of golden light and the Milky Way behind',
+          ...AI_SCREENSHOT,
+        },
+      },
+      {
+        id: 'aurora',
+        name: 'Aurora',
+        category: 'web',
+        description:
+          'Real-time music visualizer for the browser. It listens to the microphone or a built-in demo track, analyses the spectrum with the Web Audio API and turns every frequency band into light: rings, LED rings, bars and square grids in custom WebGL2 shaders. Audio never leaves the device.',
+        technologies: ['TypeScript', 'React', 'Three.js', 'WebGL2 shaders', 'Web Audio'],
+        links: [
+          { kind: 'demo', label: 'Live demo', url: 'https://slaviboy.github.io/cveto-muzika/' },
+          { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/cveto-muzika' },
+        ],
+        image: {
+          src: auroraImage,
+          alt: 'Aurora playing its demo track as glowing concentric rings in green, cyan and purple, with the toolbar along the top',
+          ...AI_SCREENSHOT,
+        },
+      },
+      {
+        id: 'pool-3d',
+        name: 'Pool 3D',
+        category: 'web',
+        description:
+          "Realistic 3D 8-ball for the browser, with physics translated from pooltool (sliding, rolling, spin and throw) and the WPA's rules. Play a friend online with voice and video and no server: the browsers connect directly over WebRTC and each simulates every shot identically.",
+        technologies: ['TypeScript', 'Three.js', 'WebGL2', 'WebRTC', 'Blender'],
+        links: [
+          { kind: 'demo', label: 'Live demo', url: 'https://slaviboy.github.io/Billiards-3D/' },
+          { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/Billiards-3D' },
+        ],
+        image: {
+          src: poolImage,
+          alt: "Pool 3D match in the 3D view: the cue lined up behind the cue ball, the players' cards on the left and the spin and aim controls below the table",
+          ...AI_SCREENSHOT,
+        },
+      },
+      {
+        id: 'grandmaster-3d',
+        name: 'Grandmaster 3D',
+        category: 'web',
+        description:
+          'Browser chess on a 3D wooden board with Staunton pieces modelled in Blender, and Stockfish 19 as the opponent at six levels or any rating from 400 to 3000. Switch between a modern glass interface, a retro early-2000s one and a flat 2D board, even mid-game.',
+        technologies: ['TypeScript', 'Three.js', 'Stockfish', 'chess.js', 'Blender'],
+        links: [
+          { kind: 'demo', label: 'Live demo', url: 'https://slaviboy.github.io/Grandmaster-3D/' },
+          { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/Grandmaster-3D' },
+        ],
+        image: {
+          src: grandmasterImage,
+          alt: 'Grandmaster 3D in the modern interface: a 3D wooden board mid-game, the coach card on the left and the match card with the move list on the right',
+          ...AI_SCREENSHOT,
+        },
+      },
       {
         id: 'xdesign',
         name: 'XDesign',
