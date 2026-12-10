@@ -187,6 +187,43 @@
   transform: none;
 }
 
+/* ---------------------------------------------------------------------------------------------
+   App details dialog (see `AppDetailsDialog.vue`).
+   --------------------------------------------------------------------------------------------- */
+/* Keep the page behind an open modal from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Gated here because the reduced-motion `*` reset below does not match ::backdrop. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-dialog[open] {
+    animation: app-dialog-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .app-dialog[open]::backdrop {
+    animation: app-backdrop-in 0.25s ease;
+  }
+}
+
+@keyframes app-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@keyframes app-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.app-strip {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
 /* Subtle cross-fade when switching themes (View Transitions API, progressive enhancement). */
 ::view-transition-old(root),
 ::view-transition-new(root) {

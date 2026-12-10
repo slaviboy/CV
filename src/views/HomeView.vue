@@ -5,7 +5,8 @@ import Contact from '@/components/Contact.vue'
 import Education from '@/components/Education.vue'
 import Experience from '@/components/Experience.vue'
 import Hero from '@/components/Hero.vue'
-import Projects from '@/components/Projects.vue'
+import Libraries from '@/components/Libraries.vue'
+import PublishedApps from '@/components/PublishedApps.vue'
 import Skills from '@/components/Skills.vue'
 </script>
 
@@ -13,10 +14,11 @@ import Skills from '@/components/Skills.vue'
   <Hero />
   <About />
   <Skills />
-  <!-- Experience and Education render nothing when their data is empty. -->
+  <!-- Sections render nothing when their data is empty. -->
   <Experience />
-  <Projects />
+  <PublishedApps />
   <AiDevelopment />
+  <Libraries />
   <Education />
   <Contact />
 </template>

@@ -13,8 +13,9 @@ export const sections: SectionLink[] = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   ...(portfolio.experience.length > 0 ? [{ id: 'experience', label: 'Experience' }] : []),
-  { id: 'projects', label: 'Projects' },
+  ...(portfolio.apps.length > 0 ? [{ id: 'apps', label: 'Apps' }] : []),
   ...(portfolio.aiDevelopment.projects.length > 0 ? [{ id: 'ai', label: 'AI' }] : []),
+  ...(portfolio.libraries.length > 0 ? [{ id: 'libraries', label: 'Libraries' }] : []),
   ...(portfolio.education.length > 0 || portfolio.certifications.length > 0
     ? [{ id: 'education', label: 'Education' }]
     : []),

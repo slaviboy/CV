@@ -271,7 +271,7 @@ onBeforeUnmount(() => {
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-3">
-          <a href="#projects" class="btn btn-primary group">
+          <a href="#apps" class="btn btn-primary group">
             View my work
             <ArrowRight
               :size="16"
