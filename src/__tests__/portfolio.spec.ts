@@ -6,7 +6,7 @@ import { sections } from '../data/sections'
 const ISO_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
 
 function allProjects() {
-  return [...portfolio.aiDevelopment.projects]
+  return [...portfolio.aiDevelopment.projects, ...portfolio.libraries]
 }
 
 function allUrls(): string[] {
@@ -96,6 +96,7 @@ describe('portfolio data', () => {
     expect(ids.includes('experience')).toBe(portfolio.experience.length > 0)
     expect(ids.includes('apps')).toBe(portfolio.apps.length > 0)
     expect(ids.includes('ai')).toBe(portfolio.aiDevelopment.projects.length > 0)
+    expect(ids.includes('libraries')).toBe(portfolio.libraries.length > 0)
     expect(ids).not.toContain('projects')
     expect(ids).toContain('contact')
   })

@@ -18,10 +18,14 @@ import prismfallImage from '@/assets/images/ai/prismfall.webp'
 import auroraImage from '@/assets/images/ai/aurora.webp'
 import poolImage from '@/assets/images/ai/pool.webp'
 import grandmasterImage from '@/assets/images/ai/grandmaster-3d.webp'
+import siriAnimationImage from '@/assets/images/libraries/siri-animation.webp'
+import glassNavigationImage from '@/assets/images/libraries/ios-glass-navigation.webp'
+import colorPickerImage from '@/assets/images/libraries/color-picker-compose.webp'
 
 import { apps } from './apps'
 
-const AI_SCREENSHOT = { width: 1120, height: 735 } as const
+/** Project and library card images: 32:21, shown with `object-cover`. */
+const CARD_IMAGE = { width: 1120, height: 735 } as const
 
 export const SITE_URL = 'https://slaviboy.github.io/CV/'
 
@@ -209,7 +213,7 @@ export const portfolio: Portfolio = {
         image: {
           src: prismfallImage,
           alt: 'Prismfall in the Moving Sands world: 3D blocks stacking in the playfield, with the score and next queue beside it, moonlit dunes, camels made of golden light and the Milky Way behind',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -226,7 +230,7 @@ export const portfolio: Portfolio = {
         image: {
           src: auroraImage,
           alt: 'Aurora playing its demo track as glowing concentric rings in green, cyan and purple, with the toolbar along the top',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -243,7 +247,7 @@ export const portfolio: Portfolio = {
         image: {
           src: poolImage,
           alt: "Pool 3D match in the 3D view: the cue lined up behind the cue ball, the players' cards on the left and the spin and aim controls below the table",
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -260,7 +264,7 @@ export const portfolio: Portfolio = {
         image: {
           src: grandmasterImage,
           alt: 'Grandmaster 3D in the modern interface: a 3D wooden board mid-game, the coach card on the left and the match card with the move list on the right',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -277,7 +281,7 @@ export const portfolio: Portfolio = {
         image: {
           src: xDesignImage,
           alt: 'XDesign editor with a rectangle, ellipse, triangle and pen path on an artboard, and the property inspector open',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -302,7 +306,7 @@ export const portfolio: Portfolio = {
         image: {
           src: galaxyCollisionImage,
           alt: 'Galaxy Collision simulation showing a glowing galaxy merger next to simulation and display controls',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -322,7 +326,7 @@ export const portfolio: Portfolio = {
         image: {
           src: fluidSimulationImage,
           alt: 'Fluid Simulation on two phones: colourful swirling dye on one, the simulation settings screen on the other',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
       {
@@ -338,11 +342,64 @@ export const portfolio: Portfolio = {
         image: {
           src: drumPadMachineImage,
           alt: 'DrumPadMachine on two phones: the sound-pack home screen and a colourful drum pad grid',
-          ...AI_SCREENSHOT,
+          ...CARD_IMAGE,
         },
       },
     ],
   },
+
+  // [github] Libraries, added at the owner's request. Descriptions and technologies come from each
+  // repository's README; the images are its README screenshots on a dark backdrop.
+  libraries: [
+    {
+      id: 'siri-animation',
+      name: 'SiriAnimation',
+      category: 'android',
+      description:
+        'Two Siri-inspired voice-assistant animations for Android, rendered procedurally: a glass orb with fans of light turning in 3D, and a flowing ribbon of light. Use them as a Compose composable or a classic View, with presets, states and optional audio reactivity.',
+      technologies: ['Kotlin', 'Jetpack Compose', 'Canvas', 'AGSL'],
+      links: [
+        { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/SiriAnimation' },
+      ],
+      image: {
+        src: siriAnimationImage,
+        alt: 'SiriAnimation demo app on two phones: the glass orb with pink and blue fans of light, and the glowing horizontal band under an assistant reply',
+        ...CARD_IMAGE,
+      },
+    },
+    {
+      id: 'ios-glass-navigation',
+      name: 'iOSGlassNavigation',
+      category: 'android',
+      description:
+        'A Jetpack Compose recreation of the iOS 26 Liquid Glass tab bar. An AGSL shader refracts the content behind the bar, and a press lifts the selection into a clear glass lens that follows your finger, with springs measured from UIKit.',
+      technologies: ['Kotlin', 'Jetpack Compose', 'AGSL'],
+      links: [
+        { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/iOSGlassNavigation' },
+      ],
+      image: {
+        src: glassNavigationImage,
+        alt: 'iOSGlassNavigation demo on three phones: the glass lens while dragging, the tinted blue tab bar and the adaptive dark tab bar',
+        ...CARD_IMAGE,
+      },
+    },
+    {
+      id: 'color-picker-compose',
+      name: 'ColorPickerCompose',
+      category: 'android',
+      description:
+        'Colour pickers for Jetpack Compose: rectangular HSV and HSL pickers and a circular HSV wheel. A from-scratch rewrite of my View-based ColorPickerKotlin library, built entirely with Compose Canvas, gestures and state.',
+      technologies: ['Kotlin', 'Jetpack Compose', 'Canvas'],
+      links: [
+        { kind: 'source', label: 'Source', url: 'https://github.com/slaviboy/ColorPickerCompose' },
+      ],
+      image: {
+        src: colorPickerImage,
+        alt: 'ColorPickerCompose demo on a phone: rectangular HSV, rectangular HSL and circular HSV pickers',
+        ...CARD_IMAGE,
+      },
+    },
+  ],
 
   // [pdf] Education
   education: [

@@ -58,10 +58,10 @@ router would add weight without adding value.
 │   └── contact-api.yml      # Type-check and test the contact API
 ├── public/                  # Copied as-is: favicon, OG image, robots.txt, sitemap, 404, CV PDF
 ├── src/
-│   ├── assets/images/       # Optimised WebP screenshots (ai/, apps/) and portrait
+│   ├── assets/images/       # Optimised WebP images (ai/, libraries/, apps/) and portrait
 │   ├── components/          # Navbar, Hero, HeroMesh, About, Skills, Experience,
 │   │   │                    # PublishedApps, AppCard, AppTile, AppDetailsDialog,
-│   │   │                    # AiDevelopment, ProjectCard, Education, Contact, Footer,
+│   │   │                    # AiDevelopment, Libraries, ProjectCard, Education, Contact, Footer,
 │   │   │                    # SectionHeading, ThemeToggle
 │   │   └── icons/           # BrandIcon (GitHub/LinkedIn/Google Play), LogoMark
 │   ├── composables/         # useTheme, useContactForm, useActiveSection, useReducedMotion
@@ -179,6 +179,9 @@ which it imports) — components only render it.
   `practices` cards (icons: `daily`, `ai-first`, `harness`, `skills`), the `toolkit` chips and
   `aiDevelopment.projects` (images in `src/assets/images/ai/`, 1120×735). Project cards get a
   “Built with Claude” badge; the section and its **AI** nav link hide when the list is empty.
+- **Libraries:** edit `libraries` (same shape as the AI projects; images in
+  `src/assets/images/libraries/`, 1120×735). Each card links to its GitHub repository; the
+  section and its **Libraries** nav link hide when the list is empty.
 - **Experience:** the original CV contains no employment history, so `experience` is empty and the
   section is hidden. Add entries and the section **and** its navigation link appear automatically.
 - **Certifications:** same pattern — entries render under Education when present.
@@ -390,10 +393,10 @@ curl -i -X POST https://<project>.vercel.app/api/contact \
   `localStorage`. An inline script applies it before first paint (no flash), and switching uses a
   subtle View Transition cross-fade where supported.
 - **Performance:** ~90 kB of gzipped JavaScript, self-hosted fonts with `font-display: swap` and
-  unicode-range subsets, WebP screenshots (~170 kB total vs ~1.3 MB of original PNGs) that are
-  lazy-loaded with explicit dimensions (no layout shift), lazy-loaded app icons and feature
-  graphics (~470 kB for all 19 apps), Google Play screenshots (~8.2 MB in all, up to ~0.9 MB per
-  app) that are only requested when that app's dialog is opened (except the two the featured card
+  unicode-range subsets, WebP project and library images (~350 kB in all) that are lazy-loaded
+  with explicit dimensions (no layout shift), lazy-loaded app icons and feature graphics
+  (~470 kB for all 19 apps), Google Play screenshots (~8.2 MB in all, up to ~0.9 MB per app) that
+  are only requested when that app's dialog is opened (except the two the featured card
   previews, which are lazy-loaded), and a hero canvas capped at 30 fps that pauses when off-screen
   or in a background tab.
 - **SEO:** title, description, canonical URL, Open Graph and Twitter/X cards with a 1200×630 image,
@@ -419,6 +422,8 @@ All information comes from the existing CV and the profiles it links to — noth
   The AI section's intro, “AI every day / AI-first / agent harness / skills” cards and toolkit
   were drafted from the owner's own keywords (“AI every day, AI harness, AI first, AI skills”) and
   are awaiting the owner's confirmation.
+- **Libraries (added at the owner's request):** SiriAnimation, iOSGlassNavigation and
+  ColorPickerCompose, with descriptions, technologies and screenshots from each README.
 - **Published apps (added at the owner's request):** 19 apps: the 11 the Google Play developer
   page shows (https://play.google.com/store/apps/dev?id=6258983568190164698; it lists at most 11),
   in its order, then the 8 more the owner listed, with X-Ray Camera and Calculator moved to the
@@ -439,6 +444,6 @@ Deliberate omissions and adjustments:
   (They remain inside the downloadable PDF — replace `public/cv/` with a redacted version if
   preferred.)
 - The original CV's “Recent Works” projects and the open-source library list were removed at the
-  owner's request (they remain in the git history).
+  owner's request (they remain in the git history); the Libraries section replaces the list.
 - The footer shows © 2027, as the owner asked, and the current year once that is later.
 - There is no Experience section because the CV lists no employers.

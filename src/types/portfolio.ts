@@ -196,6 +196,8 @@ export interface Portfolio {
   /** Published Google Play apps; the first is featured. Each card opens a details dialog. */
   apps: PublishedApp[]
   aiDevelopment: AiDevelopment
+  /** Open-source libraries, shown in their own section with a card each. */
+  libraries: Project[]
   education: Education[]
   certifications: Certification[]
 }
