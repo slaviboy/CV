@@ -392,7 +392,8 @@ curl -i -X POST https://<project>.vercel.app/api/contact \
 All information comes from the existing CV and the profiles it links to — nothing is invented:
 
 - **Original site** (https://slaviboy.github.io/CV/, including `assets/json/en.json`): name, title,
-  intro, stats, skills, projects, screenshots, contact details, social links.
+  intro, stats, skills, projects, screenshots, contact details, social links. The stats (8+ years,
+  30+ projects) were updated at the owner's request.
 - **CV PDF** linked from the site: education, programming languages, Android skills, spoken
   languages, location.
 - **GitHub repositories / Google Play listings** linked from the CV: project descriptions and
